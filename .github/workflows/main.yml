@@ -5,6 +5,8 @@ env:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      region: ${{vars.DEPOLY_REGION}}
     steps:
       - name: test running
         run: echo "good running"
@@ -13,7 +15,6 @@ jobs:
       - name: main branch only
         if: github.ref == 'refs/heads/main'
         run: echo "this id good"
-        env:
-         region: ${{vars.DEPOLY_REGION}}
+ 
       - name: for region
-        run: "echo '$region'"
+        run: echo "$region'"
