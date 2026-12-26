@@ -1,8 +1,12 @@
 name: node-ci
 on: push
+env:
+  APP_NAME: "MyWish"
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - name: test running
         run: echo "good running"
+      - name: app name
+        run: "echo $APP_NAME"
