@@ -13,3 +13,7 @@ jobs:
       - name: main branch only
         if: github.ref == 'refs/heads/main'
         run: echo "this id good"
+        env:
+         region: ${{vars.DEPOLY_REGION}}
+      - name: for region
+        run: "echo '$region'"
